@@ -6,8 +6,12 @@ import streamlit as st
 
 st.set_page_config(page_title="NeuralCore 10X", page_icon="⚡", layout="centered")
 st.markdown("""<style>
-.stApp {background-color: #0b0f19; color: #e2e8f0;}
+.stApp, [data-testid="stHeader"] {background-color: #0b0f19 !important; color: #f8fafc !important;}
+label, p, span, div[data-testid="stMarkdownContainer"] {color: #f1f5f9 !important;}
+button[data-baseweb="tab"] p {color: #cbd5e1 !important; font-weight: 600 !important;}
+button[data-baseweb="tab"][aria-selected="true"] p {color: #38bdf8 !important;}
 div[data-testid="stButton"] button {width: 100%; border-radius: 8px; font-weight: 600;}
+div[data-baseweb="select"] > div, input {background-color: #1e293b !important; color: #ffffff !important; border-color: #475569 !important;}
 </style>""", unsafe_allow_html=True)
 
 DATA_DIR = "data_ls"
@@ -329,4 +333,4 @@ col_c1, col_c2 = st.columns([3, 1])
 col_c1.subheader("📋 BÁO CÁO TỔNG HỢP (1 CHẠM)")
 if col_c2.button("🗑️ Xóa"): st.session_state.logs = []; st.rerun()
 rep_txt = ("\n" + "-"*45 + "\n").join(st.session_state.logs) if st.session_state.logs else "Chưa có thao tác nào trong phiên này."
-st.code(rep_txt, language="text")
+st.text_area("Kết quả xuất ra (bấm giữ chọn tất cả để copy):", rep_txt, height=220)
